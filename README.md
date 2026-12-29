@@ -18,8 +18,8 @@
   - Statistical Z-score / EWMA
   - Isolation Forest (`scikit-learn`)
   - One-Class SVM (`scikit-learn`)
-  - Weighted Ensemble decision engine with hysteresis and automated rollback trigger
-- **Automated Verification & Evaluation Suite:** Reproducible fault-injection harness (`memory_leak`, `cpu_saturation`, `latency_creep`, `error_rate_spike`, `slow_db`) validated across 50 formal experimental runs (10 repetitions × 5 scenarios).
+  - Ensemble decision engine with hysteresis and automated rollback trigger
+- **Automated Verification & Evaluation Suite:** Reproducible fault-injection harness (`memory_leak`, `cpu_spike`, `latency_creep`, `error_burst`, `slow_db`) validated across 50 formal experimental runs (10 repetitions × 5 scenarios).
 
 ---
 
@@ -56,15 +56,15 @@
 
 ## Formal Evaluation Summary (50-Run Benchmark)
 
-Evaluated on live Ubuntu 24.04 VPS nodes under controlled load (`5 req/s`) across 5 fault scenarios (10 runs per scenario, 60-second grace window):
+Evaluated on live Ubuntu 24.04 VPS nodes under controlled load (`5 req/s`) across 5 fault scenarios (10 completed runs per scenario, 60-second grace window — matching [`experiments/results/formal-50/analysis-report.md`](experiments/results/formal-50/analysis-report.md)):
 
-| Detector | Precision | Recall | F1-Score | Median Detection Delay |
-|---|---:|---:|---:|---:|
-| Rule-Based | 0.900 | 0.900 | 0.900 | 185.0 s |
-| Z-Score / EWMA | 0.783 | 0.940 | 0.855 | 25.0 s |
-| Isolation Forest | 0.904 | 0.940 | 0.922 | 35.0 s |
-| One-Class SVM | 0.904 | 0.940 | 0.922 | 25.0 s |
-| **Ensemble** | **0.941** | **0.960** | **0.950** | **25.0 s** |
+| Detector | Precision | Recall | F1-Score | Mean Detection Delay | Censored (Missed / 50) |
+|---|---:|---:|---:|---:|---:|
+| Rule-Based | 1.000 | 0.131 | 0.433 | 701.2 s | 30 / 50 |
+| Z-Score / EWMA | 0.449 | 0.009 | 0.032 | 495.9 s | 23 / 50 |
+| Isolation Forest | 0.889 | 0.756 | 0.784 | 108.0 s | 1 / 50 |
+| **One-Class SVM** | 0.866 | **0.904** | **0.863** | **78.5 s** | **0 / 50** |
+| Ensemble | **0.919** | 0.758 | 0.791 | 108.4 s | 1 / 50 |
 
 Raw CSV outputs and reproducible analysis scripts are located in [`experiments/results/formal-50/`](experiments/results/formal-50/).
 
